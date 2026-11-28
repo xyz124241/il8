@@ -1,0 +1,43 @@
+name: ACI
+version: 1.5.0
+main: de.aci.AciPlugin
+api-version: '26.2'
+description: Custom items + textures + crafting + ItemLock + Relic Altar + Scythe in one plugin
+provides: [RelicAltar, ItemLock]
+commands:
+  aci:
+    description: Admin menu for custom items
+    usage: /aci [reload|pack|give <id> [player] [amount]|list]
+    permission: aci.admin
+  ci:
+    description: Recipe book for the custom items
+    usage: /ci
+    permission: aci.use
+  lock:
+    description: Menu to lock / unlock items
+    usage: /lock [list|reload]
+    aliases: [itemlock, il, sperre]
+    permission: relicaltar.admin
+  relic:
+    description: Altar and relic administration
+    usage: /relic [give|list|reset|reload|removealtar]
+    aliases: [altar]
+    permission: relicaltar.admin
+  relics:
+    description: Shows which relics can be crafted at the altar
+    usage: /relics
+    aliases: [relicbook]
+    permission: relicaltar.use
+permissions:
+  aci.admin:
+    description: Create and edit custom items
+    default: op
+  aci.use:
+    description: Open the recipe book
+    default: true
+  relicaltar.admin:
+    description: Lock items, edit altar recipes and craft limits
+    default: op
+  relicaltar.use:
+    description: View the relic book
+    default: true
